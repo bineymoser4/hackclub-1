@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Core Components // Dariia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Syne:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #f8f9fa;
+      background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+      background-size: 24px 24px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #111827;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #374151;
+      background: #ffffff;
+      padding: 6px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    header {
+      text-align: center;
+      max-width: 640px;
+      margin-bottom: 48px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      color: #09090b;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .tagline {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: #52525b;
+      line-height: 1.5;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      width: 100%;
+      max-width: 1000px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #a1a1aa;
+      box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.08);
+    }
+
+    .part-img-box {
+      width: 100%;
+      height: 200px;
+      background: #f4f4f5;
+      border-bottom: 1px solid #e4e4e7;
+      overflow: hidden;
+    }
+
+    .part-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .part-img-box img {
+      transform: scale(1.03);
+    }
+
+    .card-content {
+      padding: 20px 22px 24px;
+      text-align: left;
+    }
+
+    .part-index {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: #71717a;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .card h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+      color: #09090b;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      font-weight: 400;
+      line-height: 1.55;
+      color: #52525b;
+    }
+
+    @media (max-width: 768px) {
+      .row {
+        grid-template-columns: 1fr;
+        max-width: 420px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="badge">Dariia's Hardware Log</div>
+
+  <header>
+    <h1>Core Components</h1>
+    <p class="tagline">Three essential parts powering my electronics builds.</p>
+  </header>
+
+  <main class="row">
+    <section class="card">
+      <div class="part-img-box">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJ23Gjc5xzeZ_4B5B2u-KH_pOzFt7kGbHAk8OuHY5N4A&s=10" alt="ESP32 DevKit Board" />
+      </div>
+      <div class="card-content">
+        <span class="part-index">Favorite Microcontroller</span>
+        <h2>ESP32</h2>
+        <p>The tiny Wi-Fi brain running the whole show.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="part-img-box">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQfGBSpRLsCGIyNvMgHECcGgfI68Dl0bQJJJGAuCH49gg&s=10" alt="HC-SR04 Ultrasonic Sensor" />
+      </div>
+      <div class="card-content">
+        <span class="part-index">Lovely Distance Sensor</span>
+        <h2>Ultrasonic</h2>
+        <p>Sonar eyes that spot anything getting too close.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="part-img-box">
+        <img src="data:image/jpeg;base64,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" alt="5mm Red LED Diode" />
+      </div>
+      <div class="card-content">
+        <span class="part-index">Funny diods</span>
+        <h2>LED Diode</h2>
+        <p>Bright strawberry glow that flashes on cue.</p>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
